@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新林國小 115學年度 教師級職務意願調查暨積分申報系統</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap');
+
+  :root {
+    --primary: #1a4a6b;
+    --primary-light: #2d6a9f;
+    --accent: #c8873a;
+    --accent-light: #e8a85a;
+    --bg: #f4f0e8;
+    --bg-card: #faf8f3;
+    --bg-dark: #1a1a1a;
+    --text: #2c2c2c;
+    --text-muted: #6b6b6b;
+    --border: #d4cfc2;
+    --success: #2d7a4a;
+    --error: #a32d2d;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--primary);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .header-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 36px 24px 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .school-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .site-header h1 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .site-header p {
+    font-size: 13px;
+    opacity: 0.75;
+    margin-top: 6px;
+  }
+
+  /* ── Progress Steps ── */
+  .steps-nav {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .steps-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+  }
+  .step-tab {
+    flex: 1;
+    padding: 16px 8px;
+    text-align: center;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--text-muted);
+    user-select: none;
+  }
+  .step-tab.active {
+    border-bottom-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .step-tab.done {
+    color: var(--success);
+  }
+  .step-tab .step-num {
+    display: inline-block;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 22px;
+    margin-bottom: 4px;
+  }
+  .step-tab.active .step-num {
+    background: var(--primary);
+    color: white;
+  }
+  .step-tab.done .step-num {
+    background: var(--success);
+    color: white;
+  }
+  .step-label { display: block; }
+
+  /* ── Main Content ── */
+  .main-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px; height: 18px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* ── Form Elements ── */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .form-row.single { grid-template-columns: 1fr; }
+  .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .field label .required {
+    color: var(--error);
+    margin-left: 2px;
+  }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: 'Noto Sans TC', sans-serif;
+    background: white;
+    color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(45,106,159,0.1);
+  }
+  .field input.error, .field select.error { border-color: var(--error); }
+
+  /* ── Checkbox Groups ── */
+  .checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    background: white;
+    transition: all 0.15s;
+    font-size: 13px;
+  }
+  .checkbox-item:hover { border-color: var(--primary-light); background: #f0f5fb; }
+  .checkbox-item input[type="checkbox"] { display: none; }
+  .checkbox-item .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .checkbox-item.checked {
+    border-color: var(--primary);
+    background: #e8f0f8;
+  }
+  .checkbox-item.checked .check-box {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  .checkbox-item.checked .check-box::after {
+    content: '✓';
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .checkbox-item .vacancy-badge {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    background: #fdf3e3;
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+
+  /* ── Radio Priority ── */
+  .priority-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #f0f5fb;
+    border-left: 3px solid var(--primary-light);
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* ── Score Table ── */
+  .score-section {
+    margin-bottom: 24px;
+  }
+  .score-section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 12px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .score-cap {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .score-row {
+    display: grid;
+    grid-template-columns: 1fr 100px 80px;
+    gap: 12px;
+    align-items: start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bg);
+  }
+  .score-row:last-child { border-bottom: none; }
+  .score-row .desc {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .score-row .year-input input {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .score-row .pts-input {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .score-row .pts-input input {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    padding: 6px 8px;
+    width: 70px;
+  }
+  .score-row .pts-input span {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ── Tenure Table ── */
+  .tenure-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .tenure-table th {
+    background: var(--primary);
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+  }
+  .tenure-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .tenure-table tr:hover td { background: #f8f6f0; }
+  .tenure-table input {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-size: 12px;
+    width: 100%;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .add-row-btn {
+    font-size: 12px;
+    color: var(--primary-light);
+    background: none;
+    border: 1px dashed var(--primary-light);
+    border-radius: 4px;
+    padding: 5px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 6px;
+  }
+  .add-row-btn:hover { background: #f0f5fb; }
+
+  /* ── Score Summary ── */
+  .score-summary {
+    position: sticky;
+    top: 64px;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-lg);
+  }
+  .score-summary h3 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .score-total {
+    font-size: 40px;
+    font-weight: 700;
+    font-family: 'Noto Serif TC', serif;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .score-total span { font-size: 18px; opacity: 0.7; }
+  .score-breakdown {
+    margin-top: 16px;
+    display: grid;
+    gap: 6px;
+  }
+  .breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    opacity: 0.85;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .breakdown-row .cat { opacity: 0.7; }
+  .breakdown-row .pts { font-weight: 600; }
+
+  /* ── Buttons ── */
+  .btn {
+    padding: 11px 28px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    font-family: 'Noto Sans TC', sans-serif;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--primary-light); }
+  .btn-secondary {
+    background: white;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--bg); }
+  .btn-accent {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-accent:hover { background: var(--accent-light); }
+  .btn-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    gap: 12px;
+  }
+
+  /* ── Review Page ── */
+  .review-block {
+    margin-bottom: 16px;
+  }
+  .review-block h4 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .review-value {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .review-tag {
+    display: inline-block;
+    background: #e8f0f8;
+    color: var(--primary);
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin: 3px 4px 3px 0;
+  }
+
+  /* ── Success Page ── */
+  .success-page {
+    text-align: center;
+    padding: 60px 24px;
+  }
+  .success-icon {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--success);
+    color: white;
+    font-size: 36px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+  }
+  .success-page h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 24px;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+  .submission-id {
+    display: inline-block;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 16px 0;
+    letter-spacing: 2px;
+  }
+
+  /* ── Admin Panel ── */
+  .admin-toggle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 200;
+  }
+  .admin-toggle button {
+    background: var(--bg-dark);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 24px;
+    font-size: 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    font-family: 'Noto Sans TC', sans-serif;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .admin-toggle button:hover { opacity: 1; }
+
+  .admin-panel {
+    display: none;
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: min(480px, 100vw);
+    background: white;
+    z-index: 300;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+    overflow-y: auto;
+    padding: 28px 24px;
+  }
+  .admin-panel.open { display: block; }
+  .admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--primary);
+  }
+  .admin-header h2 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 18px;
+    color: var(--primary);
+  }
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 4px;
+  }
+
+  .submissions-list { display: flex; flex-direction: column; gap: 12px; }
+  .submission-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .submission-card:hover {
+    border-color: var(--primary-light);
+    background: #f5f9ff;
+  }
+  .submission-card .s-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .submission-card .s-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .submission-card .s-score {
+    margin-left: auto;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .s-header { display: flex; align-items: center; gap: 8px; }
+
+  .export-bar {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .export-bar button {
+    font-size: 12px;
+    padding: 7px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: white;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Noto Sans TC', sans-serif;
+  }
+  .export-bar button:hover { background: var(--bg); }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  /* ── Info Box ── */
+  .info-box {
+    background: #f0f5fb;
+    border: 1px solid #b5d4f4;
+    border-left: 4px solid var(--primary-light);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--primary);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* ── Validation ── */
+  .field-error {
+    font-size: 11px;
+    color: var(--error);
+    margin-top: 4px;
+  }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .form-row.three { grid-template-columns: 1fr 1fr; }
+    .score-row { grid-template-columns: 1fr; }
+    .step-label { display: none; }
+    .header-inner { padding: 24px 16px; }
+    .main-content { padding: 20px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="school-badge">新北市林口區</div>
+    <h1>新林國民小學<br>115學年度教師級職務意願調查暨積分申報系統</h1>
+    <p>請依序填寫基本資料、職務志願及積分申報，完成後送出即可</p>
+  </div>
+</header>
+
+<nav class="steps-nav">
+  <div class="steps-inner">
+    <div class="step-tab active" onclick="goToStep(0)" id="step-tab-0">
+      <div class="step-num">1</div>
+      <span class="step-label">基本資料</span>
+    </div>
+    <div class="step-tab" onclick="goToStep(1)" id="step-tab-1">
+      <div class="step-num">2</div>
+      <span class="step-label">職務志願</span>
+    </div>
+    <div class="step-tab" onclick="goToStep(2)" id="step-tab-2">
+      <div class="step-num">3</div>
+      <span class="step-label">積分申報</span>
+    </div>
+    <div class="step-tab" onclick="goToStep(3)" id="step-tab-3">
+      <div class="step-num">4</div>
+      <span class="step-label">確認送出</span>
+    </div>
+  </div>
+</nav>
+
+<div class="main-content">
+
+  <!-- ════ PAGE 0: 基本資料 ════ -->
+  <div class="page active" id="page-0">
+    <div class="card">
+      <div class="card-title">教師基本資料</div>
+      <div class="form-row">
+        <div class="field">
+          <label>姓名 <span class="required">*</span></label>
+          <input type="text" id="f-name" placeholder="請輸入姓名">
+          <div class="field-error" id="err-name"></div>
+        </div>
+        <div class="field">
+          <label>聯絡手機 <span class="required">*</span></label>
+          <input type="tel" id="f-phone" placeholder="0912-345-678">
+          <div class="field-error" id="err-phone"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>最高學歷學校</label>
+          <input type="text" id="f-school-edu" placeholder="例：國立台灣大學">
+        </div>
+        <div class="field">
+          <label>畢業系所</label>
+          <input type="text" id="f-dept" placeholder="例：教育學系">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>教師類別 <span class="required">*</span></label>
+          <select id="f-type">
+            <option value="">請選擇</option>
+            <option>正式教師</option>
+            <option>代理教師</option>
+          </select>
+          <div class="field-error" id="err-type"></div>
+        </div>
+        <div class="field">
+          <label>本校正式服務年資（年）</label>
+          <input type="number" id="f-years-this" placeholder="0" min="0" step="1">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">專長資格認定</div>
+      <div class="info-box">請勾選您具備認定資格之領域專長，送出後請備妥相關證明文件。</div>
+      <div class="checkbox-group" id="specialty-group">
+        <label class="checkbox-item" onclick="toggleCheck(this)">
+          <input type="checkbox" name="specialty" value="英語">
+          <div class="check-box"></div>英語專長
+        </label>
+        <label class="checkbox-item" onclick="toggleCheck(this)">
+          <input type="checkbox" name="specialty" value="資訊">
+          <div class="check-box"></div>資訊專長
+        </label>
+        <label class="checkbox-item" onclick="toggleCheck(this)">
+          <input type="checkbox" name="specialty" value="體育">
+          <div class="check-box"></div>體育專長
+        </label>
+        <label class="checkbox-item" onclick="toggleCheck(this)">
+          <input type="checkbox" name="specialty" value="音樂">
+          <div class="check-box"></div>音樂專長
+        </label>
+        <label class="checkbox-item" onclick="toggleCheck(this)">
+          <input type="checkbox" name="specialty" value="美勞">
+          <div class="check-box"></div>美勞專長
+        </label>
+        <label class="checkbox-item" onclick="toggleCheck(this)">
+          <input type="checkbox" name="specialty" value="自然">
+          <div class="check-box"></div>自然專長
+        </label>
+        <label class="checkbox-item" onclick="toggleCheck(this)">
+          <input type="checkbox" name="specialty" value="特教">
+          <div class="check-box"></div>特教專長
+        </label>
+      </div>
+    </div>
+
+    <div class="btn-nav">
+      <div></div>
+      <button class="btn btn-primary" onclick="nextStep(0)">下一步：填寫職務志願 →</button>
+    </div>
+  </div>
+
+  <!-- ════ PAGE 1: 職務志願 ════ -->
+  <div class="page" id="page-1">
+
+    <div class="card">
+      <div class="card-title">兼任行政志願</div>
+      <div class="priority-note">有意願兼任行政者，請勾選您有意願的職務（可複選，系統將依勾選順序自動排序志願）</div>
+      <div class="checkbox-group" id="admin-group">
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="教務主任"><div class="check-box"></div>教務主任</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="教學組長"><div class="check-box"></div>教學組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="資訊組長"><div class="check-box"></div>資訊組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="註冊組長"><div class="check-box"></div>註冊組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="課程組長"><div class="check-box"></div>課程組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="學務主任"><div class="check-box"></div>學務主任</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="生教組長"><div class="check-box"></div>生教組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="訓育組長"><div class="check-box"></div>訓育組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="體育組長"><div class="check-box"></div>體育組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="衛生組長"><div class="check-box"></div>衛生組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="總務主任"><div class="check-box"></div>總務主任</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="文書組長"><div class="check-box"></div>文書組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="出納組長"><div class="check-box"></div>出納組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="事務組長"><div class="check-box"></div>事務組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="輔導主任"><div class="check-box"></div>輔導主任</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="親職組長"><div class="check-box"></div>親職組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="輔導組長"><div class="check-box"></div>輔導組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="特教組長"><div class="check-box"></div>特教組長</label>
+        <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="admin" value="閱讀推動教師"><div class="check-box"></div>閱讀推動教師</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">級任或科任志願 <span style="font-size:12px;font-weight:400;color:var(--text-muted)">(請擇一志願)</span></div>
+      <div class="priority-note">請選填一個主要志願。缺額數供參考，實際缺額以教務處公告為準。</div>
+
+      <div id="class-wish-group">
+        <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;font-weight:500;">── 級任導師 ──</div>
+        <div class="checkbox-group" id="class-group">
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="一年級級任"><div class="check-box"></div>一年級級任<span class="vacancy-badge">4缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="二年級級任"><div class="check-box"></div>二年級級任<span class="vacancy-badge">直升</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="三年級級任"><div class="check-box"></div>三年級級任<span class="vacancy-badge">4缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="四年級級任"><div class="check-box"></div>四年級級任<span class="vacancy-badge">直升</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="五年級級任"><div class="check-box"></div>五年級級任<span class="vacancy-badge">5缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="六年級級任"><div class="check-box"></div>六年級級任<span class="vacancy-badge">1缺</span></label>
+        </div>
+
+        <div style="font-size:13px;color:var(--text-muted);margin:16px 0 12px;font-weight:500;">── 科任教師 ──</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="英語科任"><div class="check-box"></div>英語科任<span class="vacancy-badge">4缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="資訊科任"><div class="check-box"></div>資訊科任<span class="vacancy-badge">0缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="體育科任"><div class="check-box"></div>體育科任<span class="vacancy-badge">0缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="音樂科任"><div class="check-box"></div>音樂科任<span class="vacancy-badge">1缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="美勞科任"><div class="check-box"></div>美勞科任<span class="vacancy-badge">2缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="自然科任"><div class="check-box"></div>自然科任<span class="vacancy-badge">2缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="個學班教師"><div class="check-box"></div>個學班教師<span class="vacancy-badge">2缺</span></label>
+          <label class="checkbox-item" onclick="selectOne(this, 'class-radio-group')"><input type="radio" name="class-radio-group" value="特教班教師"><div class="check-box"></div>特教班教師<span class="vacancy-badge">1缺</span></label>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;" class="field">
+        <label>備註說明（選填）</label>
+        <textarea id="f-wish-note" rows="3" placeholder="如有特殊需求或補充說明，請填寫於此…" style="resize:vertical;"></textarea>
+      </div>
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn btn-secondary" onclick="prevStep(1)">← 返回</button>
+      <button class="btn btn-primary" onclick="nextStep(1)">下一步：填寫積分申報 →</button>
+    </div>
+  </div>
+
+  <!-- ════ PAGE 2: 積分申報 ════ -->
+  <div class="page" id="page-2">
+
+    <div class="score-summary" id="score-summary">
+      <h3>目前申報積分（自填）</h3>
+      <div class="score-total" id="total-score">0 <span>分</span></div>
+      <div class="score-breakdown">
+        <div class="breakdown-row"><span class="cat">任教年資</span><span class="pts" id="bs-tenure">0分</span></div>
+        <div class="breakdown-row"><span class="cat">專業進修</span><span class="pts" id="bs-study">0分</span></div>
+        <div class="breakdown-row"><span class="cat">特殊服務</span><span class="pts" id="bs-service">0分</span></div>
+        <div class="breakdown-row"><span class="cat">指導比賽</span><span class="pts" id="bs-guide">0分</span></div>
+        <div class="breakdown-row"><span class="cat">個人比賽</span><span class="pts" id="bs-compete">0分</span></div>
+        <div class="breakdown-row"><span class="cat">敘獎</span><span class="pts" id="bs-award">0分</span></div>
+      </div>
+      <div style="font-size:11px;opacity:0.55;margin-top:10px;">※ 積分為自填數值，送出後由行政審核確認</div>
+    </div>
+
+    <div class="info-box">
+      <strong>計算說明：</strong>除任教年資外，其餘積分均以5年內為準，計分以本校為積分標準。比賽、敘獎若有重複，擇一採計。
+    </div>
+
+    <!-- 任教年資 -->
+    <div class="card">
+      <div class="card-title">任教年資積分 <span style="font-size:12px;font-weight:400">（上限 30 分）</span></div>
+
+      <div class="score-section">
+        <div class="score-section-title">他校服務年資（每學年1分）</div>
+        <table class="tenure-table" id="other-school-table">
+          <thead><tr><th>學校名稱</th><th>起迄學年度</th><th>年數</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="學校名稱" class="os-school"></td>
+              <td><input type="text" placeholder="例：104-107" class="os-year"></td>
+              <td><input type="number" placeholder="0" min="0" step="1" class="os-count" oninput="calcScore()"></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('other-school-table','os-school os-year os-count')">＋ 新增一行</button>
+      </div>
+
+      <div class="score-section">
+        <div class="score-section-title">本校正式服務年資（每學年2分）</div>
+        <table class="tenure-table" id="this-school-table">
+          <thead><tr><th>學年度</th><th>年數</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="例：108-114" class="ts-year"></td>
+              <td><input type="number" placeholder="0" min="0" step="1" class="ts-count" oninput="calcScore()"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="score-section">
+        <div class="score-section-title">代理服務年資（10個月以上、每學年1分）</div>
+        <table class="tenure-table" id="proxy-table">
+          <thead><tr><th>學校名稱</th><th>學年度</th><th>年數</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="學校名稱" class="py-school"></td>
+              <td><input type="text" placeholder="學年度" class="py-year"></td>
+              <td><input type="number" placeholder="0" min="0" step="1" class="py-count" oninput="calcScore()"></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="add-row-btn" onclick="addRow('proxy-table','py-school py-year py-count')">＋ 新增一行</button>
+      </div>
+    </div>
+
+    <!-- 專業進修 -->
+    <div class="card">
+      <div class="card-title">專業進修積分 <span style="font-size:12px;font-weight:400">（上限 10 分，以4月15日前為準）</span></div>
+      <div class="score-row">
+        <div class="desc">教師進修研習每滿35小時得1分；相關學分進修每滿1學分得1分</div>
+        <div class="year-input field"><input type="number" id="study-pts" placeholder="0" min="0" max="10" oninput="calcScore()"></div>
+        <div class="pts-input"><span>積分：</span><span id="study-display" style="font-weight:600;font-size:14px;">0</span><span>分</span></div>
+      </div>
+    </div>
+
+    <!-- 特殊服務 -->
+    <div class="card">
+      <div class="card-title">特殊服務加分 <span style="font-size:12px;font-weight:400">（上限 15 分）</span></div>
+      <div id="service-rows">
+        <div class="score-row">
+          <div class="desc">1. 擔任主任（每年 +4分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="1"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="1" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">2. 擔任組長（每年 +3分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="2"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="2" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">3. 擔任導師（每年 +3分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="3"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="3" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">4. 擔任科任（每年 +3分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="4"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="4" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">5. 擔任學年主任（每年再 +2分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="5"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="5" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">6. 擔任各領域召集人（每年再 +1分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="6"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="6" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">7. 擔任畢業班導師卸任當年（+6分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="7"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="7" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">8. 擔任社群召集人（每年 +1分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="8"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="8" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">9. 擔任集特班導師（每年 +1分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="9"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="9" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">10. 學校發展團隊指導老師（每年 +1分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度/隊名" class="svc-year" data-id="10"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="10" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">11. 幼童軍團長（每年 +2.5分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="11"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" step="0.5" class="svc-pts" data-id="11" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">12. 幼童軍副團長及服務員（每年 +1分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="12"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="12" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">13. 未減課之兼輔（認輔老師）（每年 +1分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="13"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="13" oninput="calcScore()"><span>分</span></div>
+        </div>
+        <div class="score-row">
+          <div class="desc">14. 未減課培訓團隊指導老師（每年 +1分）</div>
+          <div class="year-input field"><input type="text" placeholder="學年度" class="svc-year" data-id="14"></div>
+          <div class="pts-input"><input type="number" placeholder="0" min="0" class="svc-pts" data-id="14" oninput="calcScore()"><span>分</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 指導比賽 -->
+    <div class="card">
+      <div class="card-title">指導學生參加比賽 <span style="font-size:12px;font-weight:400">（採計最近兩學年度，上限 15 分）</span></div>
+      <div class="info-box" style="font-size:12px">
+        區賽前3名2分、4-6名1分；市賽前3名4分、4-6名3分；國賽前3名6分、4-6名5分。<br>
+        同項目指導不同班級或學生可分別採計。須檢附證明文件。
+      </div>
+      <table class="tenure-table" id="guide-table">
+        <thead><tr><th>學年度</th><th>比賽名稱/層級/名次</th><th>積分</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><input type="text" placeholder="例：113" class="gt-year"></td>
+            <td><input type="text" placeholder="例：新北市自然科展 市賽第2名" class="gt-name"></td>
+            <td><input type="number" placeholder="0" min="0" class="gt-pts" oninput="calcScore()"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn" onclick="addRow('guide-table','gt-year gt-name gt-pts')">＋ 新增一行</button>
+    </div>
+
+    <!-- 個人比賽 -->
+    <div class="card">
+      <div class="card-title">教師本身參加比賽 <span style="font-size:12px;font-weight:400">（採計最近兩學年度，上限 10 分）</span></div>
+      <div class="info-box" style="font-size:12px">
+        參加獎1分；區賽前3名2分、4-6名1分；市賽前3名4分、4-6名3分；國賽前3名6分、4-6名5分。須檢附證明文件。
+      </div>
+      <table class="tenure-table" id="compete-table">
+        <thead><tr><th>學年度</th><th>比賽名稱/層級/名次</th><th>積分</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><input type="text" placeholder="例：113" class="ct-year"></td>
+            <td><input type="text" placeholder="例：新北市教師杯桌球 市賽第4名" class="ct-name"></td>
+            <td><input type="number" placeholder="0" min="0" class="ct-pts" oninput="calcScore()"></td>
+          </tr>
+        </tbody>
+      </table>
+      <button class="add-row-btn" onclick="addRow('compete-table','ct-year ct-name ct-pts')">＋ 新增一行</button>
+    </div>
+
+    <!-- 敘獎 -->
+    <div class="card">
+      <div class="card-title">敘獎積分 <span style="font-size:12px;font-weight:400">（上限 20 分）</span></div>
+      <div class="score-row">
+        <div class="desc">嘉獎（每次 +1分）</div>
+        <div class="year-input field">
+          <input type="text" id="award-jx-note" placeholder="次數及說明">
+        </div>
+        <div class="pts-input"><input type="number" id="award-jx" placeholder="0" min="0" oninput="calcScore()"><span>分</span></div>
+      </div>
+      <div class="score-row">
+        <div class="desc">小功（每次 +3分）</div>
+        <div class="year-input field">
+          <input type="text" id="award-xg-note" placeholder="次數及說明">
+        </div>
+        <div class="pts-input"><input type="number" id="award-xg" placeholder="0" min="0" oninput="calcScore()"><span>分</span></div>
+      </div>
+      <div class="score-row">
+        <div class="desc">大功（每次 +6分）</div>
+        <div class="year-input field">
+          <input type="text" id="award-dg-note" placeholder="次數及說明">
+        </div>
+        <div class="pts-input"><input type="number" id="award-dg" placeholder="0" min="0" oninput="calcScore()"><span>分</span></div>
+      </div>
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn btn-secondary" onclick="prevStep(2)">← 返回</button>
+      <button class="btn btn-primary" onclick="nextStep(2)">下一步：確認資料 →</button>
+    </div>
+  </div>
+
+  <!-- ════ PAGE 3: 確認送出 ════ -->
+  <div class="page" id="page-3">
+    <div class="card">
+      <div class="card-title">確認送出前，請檢查以下資料</div>
+
+      <div class="form-row">
+        <div class="review-block">
+          <h4>姓名</h4>
+          <div class="review-value" id="rv-name">—</div>
+        </div>
+        <div class="review-block">
+          <h4>教師類別</h4>
+          <div class="review-value" id="rv-type">—</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="review-block">
+          <h4>畢業學校系所</h4>
+          <div class="review-value" id="rv-edu">—</div>
+        </div>
+        <div class="review-block">
+          <h4>本校服務年資</h4>
+          <div class="review-value" id="rv-years">—</div>
+        </div>
+      </div>
+
+      <div class="review-block" style="margin-top:8px">
+        <h4>領域專長</h4>
+        <div id="rv-specialty">—</div>
+      </div>
+
+      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border)">
+
+      <div class="review-block">
+        <h4>兼任行政志願</h4>
+        <div id="rv-admin">無</div>
+      </div>
+      <div class="review-block" style="margin-top:12px">
+        <h4>級任/科任志願</h4>
+        <div class="review-value" id="rv-class">—</div>
+      </div>
+
+      <hr style="margin:20px 0;border:none;border-top:1px solid var(--border)">
+
+      <div class="review-block">
+        <h4>積分申報總分（自填）</h4>
+        <div class="review-value" style="font-size:28px;color:var(--primary);font-family:'Noto Serif TC',serif" id="rv-score">0 分</div>
+      </div>
+    </div>
+
+    <div class="card" style="background:#fdf3e3;border-color:#f0c070">
+      <div style="font-size:13px;line-height:1.8;color:#6b4000">
+        <strong>送出前注意事項：</strong><br>
+        1. 請確認所有資料正確，送出後將無法修改。<br>
+        2. 積分申報僅為自填，後續由行政人員審核確認。<br>
+        3. 請於 <strong>5/18（週一）下班前</strong> 完成送出。<br>
+        4. 送出後請備妥相關證明文件，待行政通知繳交。
+      </div>
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn btn-secondary" onclick="prevStep(3)">← 返回修改</button>
+      <button class="btn btn-accent" onclick="submitForm()" style="padding:12px 36px;font-size:15px;">確認送出 ✓</button>
+    </div>
+  </div>
+
+  <!-- ════ PAGE 4: 送出成功 ════ -->
+  <div class="page" id="page-4">
+    <div class="success-page">
+      <div class="success-icon">✓</div>
+      <h2>已成功送出！</h2>
+      <p style="color:var(--text-muted);margin-bottom:8px">您的意願調查表及積分申報已收到，請記下您的受理編號：</p>
+      <div class="submission-id" id="submission-id-display"></div>
+      <p style="font-size:13px;color:var(--text-muted);max-width:360px;margin:0 auto 24px">請妥善保存此編號，並依規定時間繳交積分相關證明文件至教務處。</p>
+      <button class="btn btn-secondary" onclick="location.reload()">重新填寫（他人使用）</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Admin Toggle ── -->
+<div class="admin-toggle">
+  <button onclick="toggleAdmin()">🔐 後台管理</button>
+</div>
+
+<!-- ── Admin Panel ── -->
+<div class="admin-panel" id="admin-panel">
+  <div class="admin-header">
+    <h2>後台管理 · 歷次填報資料</h2>
+    <button class="close-btn" onclick="toggleAdmin()">✕</button>
+  </div>
+  <div class="export-bar">
+    <button onclick="exportCSV()">匯出 CSV</button>
+    <button onclick="exportJSON()">匯出 JSON</button>
+    <button onclick="clearAll()" style="color:var(--error)">清除所有資料</button>
+  </div>
+  <div id="admin-list"></div>
+</div>
+
+<script>
+// ── State ──
+let currentStep = 0;
+const totalSteps = 4;
+
+// ── Navigation ──
+function goToStep(n) {
+  if (n > currentStep) return; // only go back freely
+  switchPage(n);
+}
+
+function nextStep(from) {
+  if (!validateStep(from)) return;
+  switchPage(from + 1);
+  if (from + 1 === 3) buildReview();
+}
+
+function prevStep(from) {
+  switchPage(from - 1);
+}
+
+function switchPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + n).classList.add('active');
+
+  document.querySelectorAll('.step-tab').forEach((t, i) => {
+    t.classList.remove('active', 'done');
+    if (i < n) t.classList.add('done');
+    if (i === n) t.classList.add('active');
+  });
+
+  currentStep = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Validation ──
+function validateStep(step) {
+  if (step === 0) {
+    let ok = true;
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const type = document.getElementById('f-type').value;
+    document.getElementById('err-name').textContent = name ? '' : '請填寫姓名';
+    document.getElementById('err-phone').textContent = phone ? '' : '請填寫聯絡手機';
+    document.getElementById('err-type').textContent = type ? '' : '請選擇教師類別';
+    if (!name || !phone || !type) ok = false;
+    return ok;
+  }
+  return true;
+}
+
+// ── Checkbox Helpers ──
+function toggleCheck(label) {
+  const cb = label.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  label.classList.toggle('checked', cb.checked);
+}
+
+function selectOne(label, groupName) {
+  // deselect all in group
+  document.querySelectorAll(`input[name="${groupName}"]`).forEach(r => {
+    r.checked = false;
+    r.closest('.checkbox-item').classList.remove('checked');
+  });
+  const radio = label.querySelector('input[type="radio"]');
+  radio.checked = true;
+  label.classList.add('checked');
+}
+
+// ── Table Row Add ──
+function addRow(tableId, classes) {
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  const classList = classes.split(' ');
+  const tr = document.createElement('tr');
+  classList.forEach(cls => {
+    const td = document.createElement('td');
+    const inp = document.createElement('input');
+    inp.type = cls.endsWith('-pts') || cls.endsWith('-count') ? 'number' : 'text';
+    if (inp.type === 'number') { inp.min = '0'; inp.step = '1'; inp.setAttribute('oninput', 'calcScore()'); }
+    inp.className = cls;
+    inp.placeholder = cls.includes('year') ? '學年度' : cls.includes('school') || cls.includes('name') ? '請填寫' : '0';
+    td.appendChild(inp);
+    tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+}
+
+// ── Score Calculation ──
+function v(selector) {
+  const el = document.querySelector(selector);
+  return el ? (parseFloat(el.value) || 0) : 0;
+}
+
+function sumInputs(selector) {
+  return Array.from(document.querySelectorAll(selector))
+    .reduce((s, el) => s + (parseFloat(el.value) || 0), 0);
+}
+
+function calcScore() {
+  // Tenure
+  const otherYrs = sumInputs('.os-count');
+  const thisYrs = sumInputs('.ts-count');
+  const proxyYrs = sumInputs('.py-count');
+  const tenureRaw = (otherYrs * 1) + (thisYrs * 2) + (proxyYrs * 1);
+  const tenure = Math.min(tenureRaw, 30);
+
+  // Study
+  const studyRaw = parseFloat(document.getElementById('study-pts').value) || 0;
+  const study = Math.min(studyRaw, 10);
+  document.getElementById('study-display').textContent = study;
+
+  // Service
+  const serviceRaw = sumInputs('.svc-pts');
+  const service = Math.min(serviceRaw, 15);
+
+  // Guide competition
+  const guideRaw = sumInputs('.gt-pts');
+  const guide = Math.min(guideRaw, 15);
+
+  // Personal competition
+  const competeRaw = sumInputs('.ct-pts');
+  const compete = Math.min(competeRaw, 10);
+
+  // Awards
+  const jx = parseFloat(document.getElementById('award-jx').value) || 0;
+  const xg = parseFloat(document.getElementById('award-xg').value) || 0;
+  const dg = parseFloat(document.getElementById('award-dg').value) || 0;
+  const awardRaw = jx + xg + dg;
+  const award = Math.min(awardRaw, 20);
+
+  const total = tenure + study + service + guide + compete + award;
+
+  document.getElementById('total-score').innerHTML = total + ' <span>分</span>';
+  document.getElementById('bs-tenure').textContent = tenure + '分';
+  document.getElementById('bs-study').textContent = study + '分';
+  document.getElementById('bs-service').textContent = service + '分';
+  document.getElementById('bs-guide').textContent = guide + '分';
+  document.getElementById('bs-compete').textContent = compete + '分';
+  document.getElementById('bs-award').textContent = award + '分';
+
+  return { tenure, study, service, guide, compete, award, total };
+}
+
+// ── Review ──
+function buildReview() {
+  const scores = calcScore();
+
+  document.getElementById('rv-name').textContent = document.getElementById('f-name').value;
+  document.getElementById('rv-type').textContent = document.getElementById('f-type').value;
+  document.getElementById('rv-edu').textContent =
+    [document.getElementById('f-school-edu').value, document.getElementById('f-dept').value].filter(Boolean).join(' · ') || '未填';
+  document.getElementById('rv-years').textContent =
+    (document.getElementById('f-years-this').value || '0') + ' 年';
+
+  // Specialty
+  const specs = Array.from(document.querySelectorAll('input[name="specialty"]:checked')).map(c => c.value);
+  document.getElementById('rv-specialty').innerHTML = specs.length
+    ? specs.map(s => `<span class="review-tag">${s}</span>`).join('')
+    : '未勾選';
+
+  // Admin wishes
+  const admins = Array.from(document.querySelectorAll('input[name="admin"]:checked')).map(c => c.value);
+  document.getElementById('rv-admin').innerHTML = admins.length
+    ? admins.map(a => `<span class="review-tag">${a}</span>`).join('')
+    : '<span style="color:var(--text-muted)">無</span>';
+
+  // Class wish
+  const cw = document.querySelector('input[name="class-radio-group"]:checked');
+  document.getElementById('rv-class').textContent = cw ? cw.value : '未選擇';
+
+  // Score
+  document.getElementById('rv-score').textContent = scores.total + ' 分';
+}
+
+// ── Submit ──
+function submitForm() {
+  const scores = calcScore();
+  const id = 'NL' + Date.now().toString(36).toUpperCase().slice(-6);
+
+  const data = {
+    id,
+    submittedAt: new Date().toISOString(),
+    name: document.getElementById('f-name').value,
+    phone: document.getElementById('f-phone').value,
+    schoolEdu: document.getElementById('f-school-edu').value,
+    dept: document.getElementById('f-dept').value,
+    teacherType: document.getElementById('f-type').value,
+    yearsAtSchool: document.getElementById('f-years-this').value,
+    specialties: Array.from(document.querySelectorAll('input[name="specialty"]:checked')).map(c => c.value),
+    adminWishes: Array.from(document.querySelectorAll('input[name="admin"]:checked')).map(c => c.value),
+    classWish: document.querySelector('input[name="class-radio-group"]:checked')?.value || '',
+    wishNote: document.getElementById('f-wish-note').value,
+    scores,
+    scoreDetails: {
+      otherSchoolYears: Array.from(document.querySelectorAll('.os-count')).map(el => parseFloat(el.value)||0),
+      thisSchoolYears: Array.from(document.querySelectorAll('.ts-count')).map(el => parseFloat(el.value)||0),
+      proxyYears: Array.from(document.querySelectorAll('.py-count')).map(el => parseFloat(el.value)||0),
+      studyPts: document.getElementById('study-pts').value,
+      serviceItems: Array.from(document.querySelectorAll('.svc-pts')).map(el => ({ id: el.dataset.id, pts: el.value })),
+      guideItems: Array.from(document.querySelectorAll('.gt-pts')).map((el, i) => ({
+        year: document.querySelectorAll('.gt-year')[i]?.value,
+        name: document.querySelectorAll('.gt-name')[i]?.value,
+        pts: el.value
+      })),
+      competeItems: Array.from(document.querySelectorAll('.ct-pts')).map((el, i) => ({
+        year: document.querySelectorAll('.ct-year')[i]?.value,
+        name: document.querySelectorAll('.ct-name')[i]?.value,
+        pts: el.value
+      })),
+      awardJx: { note: document.getElementById('award-jx-note').value, pts: document.getElementById('award-jx').value },
+      awardXg: { note: document.getElementById('award-xg-note').value, pts: document.getElementById('award-xg').value },
+      awardDg: { note: document.getElementById('award-dg-note').value, pts: document.getElementById('award-dg').value },
+    }
+  };
+
+  // Save to localStorage
+  const existing = JSON.parse(localStorage.getItem('nl_submissions') || '[]');
+  existing.push(data);
+  localStorage.setItem('nl_submissions', JSON.stringify(existing));
+
+  document.getElementById('submission-id-display').textContent = id;
+  switchPage(4);
+}
+
+// ── Admin Panel ──
+function toggleAdmin() {
+  const panel = document.getElementById('admin-panel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) renderAdmin();
+}
+
+function renderAdmin() {
+  const submissions = JSON.parse(localStorage.getItem('nl_submissions') || '[]');
+  const list = document.getElementById('admin-list');
+
+  if (!submissions.length) {
+    list.innerHTML = '<div class="empty-state">目前尚無填報資料</div>';
+    return;
+  }
+
+  // Sort by score desc
+  submissions.sort((a, b) => (b.scores?.total || 0) - (a.scores?.total || 0));
+
+  list.innerHTML = '<div style="font-size:12px;color:var(--text-muted);margin-bottom:12px">共 ' + submissions.length + ' 筆，依積分降序排列</div>';
+
+  const cards = document.createElement('div');
+  cards.className = 'submissions-list';
+  submissions.forEach((s, idx) => {
+    const card = document.createElement('div');
+    card.className = 'submission-card';
+    const dt = new Date(s.submittedAt).toLocaleString('zh-TW');
+    card.innerHTML = `
+      <div class="s-header">
+        <div>
+          <div class="s-name">${s.name} <span style="font-size:12px;color:var(--text-muted);font-weight:400">${s.teacherType}</span></div>
+          <div class="s-meta">
+            <span>🏷 ${s.id}</span>
+            <span>📅 ${dt}</span>
+            <span>🎯 志願：${s.classWish || '未填'}</span>
+          </div>
+          <div style="margin-top:6px;font-size:12px;color:var(--text-muted)">${s.specialties?.length ? '專長：' + s.specialties.join('、') : ''}</div>
+        </div>
+        <div class="s-score">${s.scores?.total || 0}<span style="font-size:12px;font-weight:400">分</span></div>
+      </div>`;
+    cards.appendChild(card);
+  });
+  list.appendChild(cards);
+}
+
+function exportCSV() {
+  const submissions = JSON.parse(localStorage.getItem('nl_submissions') || '[]');
+  if (!submissions.length) return alert('目前無資料');
+  const headers = ['受理編號','送出時間','姓名','教師類別','畢業學校','系所','本校年資','專長','兼任行政志願','級任科任志願','積分總分','任教年資','專業進修','特殊服務','指導比賽','個人比賽','敘獎'];
+  const rows = submissions.map(s => [
+    s.id, new Date(s.submittedAt).toLocaleString('zh-TW'),
+    s.name, s.teacherType, s.schoolEdu, s.dept, s.yearsAtSchool,
+    (s.specialties||[]).join('|'), (s.adminWishes||[]).join('|'), s.classWish,
+    s.scores?.total, s.scores?.tenure, s.scores?.study,
+    s.scores?.service, s.scores?.guide, s.scores?.compete, s.scores?.award
+  ].map(v => '"' + String(v||'').replace(/"/g,'""') + '"').join(','));
+
+  const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = '新林國小115學年度教師級職務意願調查_' + new Date().toLocaleDateString('zh-TW').replace(/\//g,'-') + '.csv';
+  a.click();
+}
+
+function exportJSON() {
+  const data = localStorage.getItem('nl_submissions') || '[]';
+  const blob = new Blob([data], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url;
+  a.download = 'nl_submissions.json'; a.click();
+}
+
+function clearAll() {
+  if (confirm('確定要清除所有填報資料？此操作無法復原。')) {
+    localStorage.removeItem('nl_submissions');
+    renderAdmin();
+  }
+}
+</script>
+
+</body>
+</html>
